@@ -16,7 +16,7 @@ export default function SkillsSection({
   updateSkill,
 }: SkillsSectionProps) {
   return (
-    <div className="mb-6 rounded-2xl border border-primary/15 bg-background/90 p-4">
+    <div className="rounded-2xl border border-primary/15 bg-background/90 p-4">
       <div className="mb-4 flex items-center justify-between">
         <h2>Umiejętności</h2>
         <ButtonCustom

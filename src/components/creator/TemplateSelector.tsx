@@ -22,7 +22,7 @@ export default function TemplateSelector({
   const selectedTemplate = templates.find((t) => t.id === templateId);
 
   return (
-    <div className="mb-6 space-y-4 rounded-2xl border border-primary/15 bg-background/90 p-4">
+    <div className=" space-y-4 rounded-2xl border border-primary/15 bg-background/90 p-4">
       <h2>Szablon CV</h2>
       <div className="flex gap-3">
         <div className="flex-1">

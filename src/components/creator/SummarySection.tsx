@@ -11,7 +11,7 @@ export default function SummarySection({
   updatePersonal,
 }: SummarySectionProps) {
   return (
-    <div className="mb-6 space-y-4 rounded-2xl border border-primary/15 bg-background/90 p-4 ">
+    <div className="rounded-2xl border border-primary/15 bg-background/90 p-4 ">
       <h2>Podsumowanie</h2>
       <InputCustom
         label="Krótki opis zawodowy"

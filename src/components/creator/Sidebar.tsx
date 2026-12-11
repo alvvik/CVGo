@@ -34,7 +34,7 @@ export default function Sidebar({ cvRef }: SidebarProps) {
   } = useCVStore();
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-5 text-text print:hidden md:p-6">
+    <div className="h-full overflow-y-auto bg-background p-5 text-text print:hidden md:p-6 space-y-6">
       <Header />
       <ExportImportActions data={data} cvRef={cvRef} />
       <TemplateSelector templateId={templateId} setTemplate={setTemplate} />
