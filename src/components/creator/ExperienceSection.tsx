@@ -1,6 +1,7 @@
 import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Experience } from "@/store/cvStore";
+import { createId } from "@/lib/utils";
 
 interface ExperienceSectionProps {
   experiences: Experience[];
@@ -26,7 +27,7 @@ export default function ExperienceSection({
         <ButtonCustom
           onClick={() => {
             addExperience({
-              id: crypto.randomUUID().toString(),
+              id: createId(),
               company: "",
               position: "",
               startDate: "",

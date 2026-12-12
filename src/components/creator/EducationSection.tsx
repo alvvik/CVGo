@@ -1,6 +1,7 @@
 import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Education } from "@/store/cvStore";
+import { createId } from "@/lib/utils";
 
 interface EducationSectionProps {
   education: Education[];
@@ -22,7 +23,7 @@ export default function EducationSection({
         <ButtonCustom
           onClick={() => {
             addEducation({
-              id: crypto.randomUUID().toString(),
+              id: createId(),
               school: "",
               degree: "",
               startDate: "",

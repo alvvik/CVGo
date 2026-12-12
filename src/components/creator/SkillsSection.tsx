@@ -1,6 +1,7 @@
 import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Skill } from "@/store/cvStore";
+import { createId } from "@/lib/utils";
 
 interface SkillsSectionProps {
   skills: Skill[];
@@ -22,7 +23,7 @@ export default function SkillsSection({
         <ButtonCustom
           onClick={() => {
             addSkill({
-              id: crypto.randomUUID().toString(),
+              id: createId(),
               name: "",
               level: "Średniozaawansowany",
             });

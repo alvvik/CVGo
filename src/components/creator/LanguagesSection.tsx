@@ -1,6 +1,7 @@
 import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Language } from "@/store/cvStore";
+import { createId } from "@/lib/utils";
 
 interface LanguagesSectionProps {
   languages: Language[];
@@ -22,7 +23,7 @@ export default function LanguagesSection({
         <ButtonCustom
           onClick={() => {
             addLanguage({
-              id: crypto.randomUUID().toString(),
+              id: createId(),
               language: "",
               level: "B1",
             });
