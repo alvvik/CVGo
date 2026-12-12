@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import React from "react";
 import {
   CVState,
   Experience,
@@ -14,33 +11,52 @@ type Props = { data: CVState["data"] };
 
 export default function ClassicCV({ data }: Props) {
   const p = data.personalInfo;
+
+  const hasExperiences = data.experiences?.length > 0;
+  const hasEducation = data.education?.length > 0;
+  const hasSkills = data.skills?.length > 0;
+  const hasLanguages = data.languages?.length > 0;
+
   return (
-    <div className="w-full h-full flex flex-col text-sm sm:text-base bg-white text-slate-800">
-      <header className="border-b-2 border-slate-800 pb-4 mb-6">
+    <div className="w-full h-full flex flex-col bg-white text-slate-900">
+      <header className="border-b border-primary/25 pb-4 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          {p.photo && (
+          {p.photo ? (
             <Image
               src={p.photo}
-              alt={p.fullName}
+              alt={p.fullName || "Zdjęcie"}
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shrink-0"
               loading="lazy"
               decoding="async"
             />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-primary/20 bg-primary/10 print:hidden"
+            />
           )}
 
           <div className="flex-1">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 font-serif">
-              {p.fullName}
+            <h1 className="text-xl sm:text-2xl font-bold font-serif tracking-tight">
+              {p.fullName ? (
+                p.fullName
+              ) : (
+                <span>Twoje imię i nazwisko</span>
+              )}
             </h1>
             <p className="text-base sm:text-lg font-semibold text-slate-700 mt-1">
-              {p.title}
+              {p.title ? (
+                p.title
+              ) : (
+                <span>Twoje stanowisko</span>
+              )}
             </p>
 
             <div className="mt-3 text-xs sm:text-sm text-slate-600 space-y-1">
               {p.email && (
                 <div className="flex items-center gap-2">
                   <span className="font-semibold">Email:</span>
-                  <span>{p.email}</span>
+                  <span className="break-all">{p.email}</span>
                 </div>
               )}
               {p.phone && (
@@ -58,110 +74,180 @@ export default function ClassicCV({ data }: Props) {
               {p.linkedin && (
                 <div className="flex items-center gap-2">
                   <span className="font-semibold">LinkedIn:</span>
-                  <span>{p.linkedin}</span>
+                  <span className="break-all">{p.linkedin}</span>
                 </div>
+              )}
+
+              {!p.email && !p.phone && !p.address && !p.linkedin && (
+                <p className="text-slate-400 italic print:hidden">
+                  Dodaj dane kontaktowe (email, telefon, adres lub LinkedIn).
+                </p>
               )}
             </div>
           </div>
         </div>
       </header>
 
-      {p.summary && (
-        <section className="mb-6">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3 font-serif">
-            Podsumowanie zawodowe
-          </h2>
+      <section className="mb-6">
+        <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
+          Podsumowanie zawodowe
+        </h2>
+        {p.summary ? (
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
             {p.summary}
           </p>
-        </section>
-      )}
+        ) : (
+          <p className="text-xs sm:text-sm text-slate-400 italic print:hidden leading-relaxed">
+            Dodaj 2–3 zdania o sobie — co robisz i w czym jesteś dobry/a.
+          </p>
+        )}
+      </section>
 
-      {data.experiences && data.experiences.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3 font-serif">
-            Doświadczenie zawodowe
-          </h2>
+      <section className="mb-6">
+        <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
+          Doświadczenie zawodowe
+        </h2>
+        {hasExperiences ? (
           <div className="space-y-4">
             {data.experiences.map((exp: Experience) => (
-              <article key={exp.id} className="text-xs sm:text-sm">
+              <article
+                key={exp.id}
+                className="text-xs sm:text-sm pl-3 border-l-2 border-primary/25"
+              >
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                  <h3 className="font-bold text-slate-900">{exp.position}</h3>
+                  <h3 className="font-bold text-slate-900">
+                    {exp.position ? (
+                      exp.position
+                    ) : (
+                      <span className="print:hidden">Stanowisko</span>
+                    )}
+                  </h3>
                   {(exp.startDate || exp.endDate) && (
-                    <span className="text-slate-600 text-xs">
-                      {exp.startDate}{" "}
-                      {exp.endDate ? `- ${exp.endDate}` : "- Obecnie"}
+                    <span className="text-slate-600 text-xs font-medium">
+                      {exp.startDate} {exp.endDate ? `- ${exp.endDate}` : "- Obecnie"}
                     </span>
                   )}
                 </div>
                 <p className="font-semibold text-slate-700 mt-1">
-                  {exp.company}
+                  {exp.company ? (
+                    exp.company
+                  ) : (
+                    <span className="print:hidden">Firma</span>
+                  )}
                 </p>
               </article>
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <p className="text-xs sm:text-sm text-slate-400 italic print:hidden">
+            Dodaj przynajmniej jedno doświadczenie.
+          </p>
+        )}
+      </section>
 
-      {data.education && data.education.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3 font-serif">
-            Wykształcenie
-          </h2>
+      <section className="mb-6">
+        <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
+          Wykształcenie
+        </h2>
+        {hasEducation ? (
           <div className="space-y-3">
             {data.education.map((edu: Education) => (
-              <article key={edu.id} className="text-xs sm:text-sm">
+              <article
+                key={edu.id}
+                className="text-xs sm:text-sm pl-3 border-l-2 border-primary/15"
+              >
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                  <h3 className="font-bold text-slate-900">{edu.degree}</h3>
+                  <h3 className="font-bold text-slate-900">
+                    {edu.degree ? (
+                      edu.degree
+                    ) : (
+                      <span className="print:hidden">Kierunek/stopień</span>
+                    )}
+                  </h3>
                   {(edu.startDate || edu.endDate) && (
-                    <span className="text-slate-600 text-xs">
-                      {edu.startDate}{" "}
-                      {edu.endDate ? `- ${edu.endDate}` : "- Obecnie"}
+                    <span className="text-slate-600 text-xs font-medium">
+                      {edu.startDate} {edu.endDate ? `- ${edu.endDate}` : "- Obecnie"}
                     </span>
                   )}
                 </div>
-                <p className="text-slate-700 mt-1">{edu.school}</p>
+                <p className="text-slate-700 mt-1">
+                  {edu.school ? (
+                    edu.school
+                  ) : (
+                    <span className="print:hidden">Szkoła/uczelnia</span>
+                  )}
+                </p>
               </article>
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <p className="text-xs sm:text-sm text-slate-400 italic print:hidden">
+            Dodaj szkołę / uczelnię i kierunek.
+          </p>
+        )}
+      </section>
 
-      {data.skills && data.skills.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3 font-serif">
-            Umiejętności
-          </h2>
-          <ul className="text-xs sm:text-sm text-slate-700 space-y-1">
+      <section className="mb-6">
+        <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
+          Umiejętności
+        </h2>
+        {hasSkills ? (
+          <ul className="text-xs sm:text-sm text-slate-700 space-y-2">
             {data.skills.map((skill: Skill) => (
-              <li key={skill.id} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-slate-800 rounded-full shrink-0"></span>
-                <span>
-                  {skill.name} - {skill.level}
-                </span>
+              <li key={skill.id} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 bg-primary/70 rounded-full shrink-0" />
+                <div className="flex-1">
+                  <div className="font-semibold text-slate-800">
+                    {skill.name ? (
+                      skill.name
+                    ) : (
+                      <span className="print:hidden">Umiejętność</span>
+                    )}
+                  </div>
+                  <div className="text-slate-600">
+                    {skill.level ? skill.level : <span className="print:hidden" />}
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        ) : (
+          <p className="text-xs sm:text-sm text-slate-400 italic print:hidden">
+            Dodaj 4–8 umiejętności dopasowanych do oferty pracy.
+          </p>
+        )}
+      </section>
 
-      {data.languages && data.languages.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3 font-serif">
-            Języki obce
-          </h2>
-          <ul className="text-xs sm:text-sm text-slate-700 space-y-1">
+      <section className="mb-6">
+        <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
+          Języki obce
+        </h2>
+        {hasLanguages ? (
+          <ul className="text-xs sm:text-sm text-slate-700 space-y-2">
             {data.languages.map((lang: Language) => (
-              <li key={lang.id} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-slate-800 rounded-full shrink-0"></span>
-                <span>
-                  {lang.language} - {lang.level}
-                </span>
+              <li key={lang.id} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 bg-primary/70 rounded-full shrink-0" />
+                <div className="flex-1">
+                  <div className="font-semibold text-slate-800">
+                    {lang.language ? (
+                      lang.language
+                    ) : (
+                      <span className="print:hidden">Język</span>
+                    )}
+                  </div>
+                  <div className="text-slate-600">
+                    {lang.level ? lang.level : <span className="print:hidden" />}
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        ) : (
+          <p className="text-xs sm:text-sm text-slate-400 italic print:hidden">
+            Dodaj języki i poziom znajomości.
+          </p>
+        )}
+      </section>
     </div>
   );
 }

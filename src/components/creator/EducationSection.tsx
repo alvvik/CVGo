@@ -2,6 +2,7 @@ import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Education } from "@/store/cvStore";
 import { createId } from "@/lib/utils";
+import type { ChangeEvent } from "react";
 
 interface EducationSectionProps {
   education: Education[];
@@ -49,7 +50,7 @@ export default function EducationSection({
                 type="text"
                 placeholder="Nazwa szkoły/uczelni"
                 value={edu.school}
-                onChange={(e) =>
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateEducation(edu.id, "school", e.target.value)
                 }
               />
@@ -59,7 +60,7 @@ export default function EducationSection({
                 type="text"
                 placeholder="Kierunek, stopień"
                 value={edu.degree}
-                onChange={(e) =>
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateEducation(edu.id, "degree", e.target.value)
                 }
               />
@@ -69,7 +70,7 @@ export default function EducationSection({
                   name={`eduStartDate-${edu.id}`}
                   type="date"
                   value={edu.startDate}
-                  onChange={(e) =>
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     updateEducation(edu.id, "startDate", e.target.value)
                   }
                 />
@@ -78,7 +79,7 @@ export default function EducationSection({
                   name={`eduEndDate-${edu.id}`}
                   type="date"
                   value={edu.endDate}
-                  onChange={(e) =>
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     updateEducation(edu.id, "endDate", e.target.value)
                   }
                 />

@@ -1,5 +1,6 @@
 import InputCustom from "@/components/InputCustom";
 import { PersonalInfo } from "@/store/cvStore";
+import type { ChangeEvent } from "react";
 
 interface SummarySectionProps {
   summary: string;
@@ -19,7 +20,9 @@ export default function SummarySection({
         type="textarea"
         placeholder="Pasjonat programowania z doświadczeniem w tworzeniu nowoczesnych aplikacji webowych."
         value={summary}
-        onChange={(e) => updatePersonal("summary", e.target.value)}
+        onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+          updatePersonal("summary", e.target.value)
+        }
       />
     </div>
   );

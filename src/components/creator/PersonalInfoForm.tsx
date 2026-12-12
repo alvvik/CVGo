@@ -36,7 +36,9 @@ export default function PersonalInfoForm({
           type="text"
           placeholder="Jan Kowalski"
           value={personalInfo.fullName}
-          onChange={(e) => updatePersonal("fullName", e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            updatePersonal("fullName", e.target.value)
+          }
         />
         <InputCustom
           label="Stanowisko"
@@ -44,7 +46,9 @@ export default function PersonalInfoForm({
           type="text"
           placeholder="Specjalista"
           value={personalInfo.title}
-          onChange={(e) => updatePersonal("title", e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            updatePersonal("title", e.target.value)
+          }
         />
         <InputCustom
           label="Email"
@@ -52,7 +56,9 @@ export default function PersonalInfoForm({
           type="email"
           placeholder="jan@example.com"
           value={personalInfo.email}
-          onChange={(e) => updatePersonal("email", e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            updatePersonal("email", e.target.value)
+          }
         />
         <InputCustom
           label="Telefon"
@@ -60,7 +66,9 @@ export default function PersonalInfoForm({
           type="tel"
           placeholder="+48 123 456 789"
           value={personalInfo.phone}
-          onChange={(e) => updatePersonal("phone", e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            updatePersonal("phone", e.target.value)
+          }
           pattern="^(\+\d{1,3}\s?)?(\d{3}\s?){3}$"
           title="Wprowadź poprawny numer telefonu, np. +48 123 456 789 lub 123456789"
         />
@@ -70,7 +78,9 @@ export default function PersonalInfoForm({
           type="text"
           placeholder="Warszawa, Polska"
           value={personalInfo.address}
-          onChange={(e) => updatePersonal("address", e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            updatePersonal("address", e.target.value)
+          }
         />
         <InputCustom
           label="LinkedIn"
@@ -78,7 +88,9 @@ export default function PersonalInfoForm({
           type="text"
           placeholder="linkedin.com/in/jankowalski"
           value={personalInfo.linkedin}
-          onChange={(e) => updatePersonal("linkedin", e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            updatePersonal("linkedin", e.target.value)
+          }
         />
 
         <div className="space-y-3">

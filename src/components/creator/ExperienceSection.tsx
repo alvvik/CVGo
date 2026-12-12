@@ -2,6 +2,7 @@ import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Experience } from "@/store/cvStore";
 import { createId } from "@/lib/utils";
+import type { ChangeEvent } from "react";
 
 interface ExperienceSectionProps {
   experiences: Experience[];
@@ -53,7 +54,7 @@ export default function ExperienceSection({
                 type="text"
                 placeholder="Nazwa firmy"
                 value={exp.company}
-                onChange={(e) =>
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateExperience(exp.id, "company", e.target.value)
                 }
               />
@@ -63,7 +64,7 @@ export default function ExperienceSection({
                 type="text"
                 placeholder="Stanowisko"
                 value={exp.position}
-                onChange={(e) =>
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateExperience(exp.id, "position", e.target.value)
                 }
               />
@@ -73,7 +74,7 @@ export default function ExperienceSection({
                   name={`startDate-${exp.id}`}
                   type="date"
                   value={exp.startDate}
-                  onChange={(e) =>
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     updateExperience(exp.id, "startDate", e.target.value)
                   }
                 />
@@ -82,7 +83,7 @@ export default function ExperienceSection({
                   name={`endDate-${exp.id}`}
                   type="date"
                   value={exp.endDate}
-                  onChange={(e) =>
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
                     updateExperience(exp.id, "endDate", e.target.value)
                   }
                 />

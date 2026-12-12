@@ -2,6 +2,7 @@ import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Skill } from "@/store/cvStore";
 import { createId } from "@/lib/utils";
+import type { ChangeEvent } from "react";
 
 interface SkillsSectionProps {
   skills: Skill[];
@@ -47,7 +48,9 @@ export default function SkillsSection({
                 type="text"
                 placeholder="Umiejętność"
                 value={skill.name}
-                onChange={(e) => updateSkill(skill.id, "name", e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    updateSkill(skill.id, "name", e.target.value)
+                  }
               />
               <div>
                 <label className="block text-sm font-medium text-text mb-2">
@@ -55,7 +58,7 @@ export default function SkillsSection({
                 </label>
                 <select
                   value={skill.level}
-                  onChange={(e) =>
+                  onChange={(e: ChangeEvent<HTMLSelectElement>) =>
                     updateSkill(skill.id, "level", e.target.value)
                   }
                   className="w-full px-4 py-2 rounded-xl border border-primary/15 bg-background text-text focus:outline-none focus:ring-2 focus:ring-primary"

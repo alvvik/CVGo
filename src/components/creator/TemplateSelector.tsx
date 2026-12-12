@@ -57,7 +57,7 @@ export default function TemplateSelector({
                   />
                 </svg>
               </ListboxButton>
-              <ListboxOptions className="absolute z-10 mt-2 w-full rounded-xl border border-primary/15 bg-background/90 p-2 shadow-lg focus:outline-none">
+              <ListboxOptions className="absolute z-50 mt-2 w-full max-h-60 overflow-y-auto rounded-xl border border-primary/15 bg-background/90 p-2 shadow-lg focus:outline-none">
                 {templates.map((template) => (
                   <ListboxOption
                     key={template.id}
@@ -91,7 +91,7 @@ export default function TemplateSelector({
           <PopoverButton className="rounded-xl border border-primary/15 bg-background px-4 py-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary/20 hover:border-primary/30 transition-colors">
             Podgląd
           </PopoverButton>
-          <PopoverPanel className="absolute right-0 z-20 mt-2 w-80 rounded-xl border border-primary/15 bg-background/90 p-4 shadow-lg focus:outline-none">
+          <PopoverPanel className="absolute right-0 z-50 mt-2 w-80 max-w-[80vw] rounded-xl border border-primary/15 bg-background/90 p-4 shadow-lg focus:outline-none">
             {selectedTemplate?.previewImage && (
               <div className="space-y-3">
                 <h3 className="font-semibold text-text">

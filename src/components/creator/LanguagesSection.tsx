@@ -2,6 +2,7 @@ import ButtonCustom from "@/components/ButtonCustom";
 import InputCustom from "@/components/InputCustom";
 import type { Language } from "@/store/cvStore";
 import { createId } from "@/lib/utils";
+import type { ChangeEvent } from "react";
 
 interface LanguagesSectionProps {
   languages: Language[];
@@ -47,7 +48,7 @@ export default function LanguagesSection({
                 type="text"
                 placeholder="Angielski"
                 value={lang.language}
-                onChange={(e) =>
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateLanguage(lang.id, "language", e.target.value)
                 }
               />
@@ -57,7 +58,7 @@ export default function LanguagesSection({
                 </label>
                 <select
                   value={lang.level}
-                  onChange={(e) =>
+                  onChange={(e: ChangeEvent<HTMLSelectElement>) =>
                     updateLanguage(lang.id, "level", e.target.value)
                   }
                   className="w-full px-4 py-2 rounded-xl border border-primary/15 bg-background text-text focus:outline-none focus:ring-2 focus:ring-primary"
