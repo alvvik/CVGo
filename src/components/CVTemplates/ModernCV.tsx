@@ -5,6 +5,7 @@ import {
   Education,
   Skill,
   Language,
+  Project,
 } from "@/store/cvStore";
 
 type Props = { data: CVState["data"] };
@@ -15,6 +16,7 @@ export default function ModernCV({ data }: Props) {
   const hasLanguages = data.languages?.length > 0;
   const hasSkills = data.skills?.length > 0;
   const hasExperiences = data.experiences?.length > 0;
+  const hasProjects = data.projects?.length > 0;
   const hasEducation = data.education?.length > 0;
 
   return (
@@ -208,6 +210,60 @@ export default function ModernCV({ data }: Props) {
             ) : (
               <p className="text-xs sm:text-sm text-slate-400 italic print:hidden">
                 Dodaj przynajmniej jedno doświadczenie.
+              </p>
+            )}
+          </section>
+
+          <section className="mb-6">
+            <h2 className="text-base sm:text-lg font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 mb-3">
+              Projekty
+            </h2>
+            {hasProjects ? (
+              <div className="space-y-3">
+                {data.projects.map((proj: Project) => (
+                  <article
+                    key={proj.id}
+                    className="text-xs sm:text-sm border border-indigo-200/60 bg-indigo-50/35 rounded-xl px-3 py-2"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h3 className="font-bold text-slate-900">
+                        {proj.name ? (
+                          proj.name
+                        ) : (
+                          <span className="print:hidden">Nazwa projektu</span>
+                        )}
+                      </h3>
+                      {(proj.startDate || proj.endDate) && (
+                        <span className="text-indigo-600 text-xs font-semibold">
+                          {proj.startDate} {proj.endDate ? `- ${proj.endDate}` : "- Obecnie"}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-slate-700 mt-1 leading-relaxed">
+                      {proj.description ? (
+                        proj.description
+                      ) : (
+                        <span className="print:hidden">Opis projektu</span>
+                      )}
+                    </p>
+
+                    {proj.link ? (
+                      <a
+                        href={proj.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-indigo-700 underline mt-1 block break-all"
+                      >
+                        {proj.link}
+                      </a>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs sm:text-sm text-slate-400 italic print:hidden">
+                Dodaj przynajmniej jeden projekt.
               </p>
             )}
           </section>

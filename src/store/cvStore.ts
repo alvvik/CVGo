@@ -8,6 +8,15 @@ export interface Experience {
   endDate?: string;
 }
 
+export interface Project {
+  id: string;
+  name: string;
+  description: string;
+  startDate?: string;
+  endDate?: string;
+  link?: string;
+}
+
 export interface Skill {
   id: string;
   name: string;
@@ -27,6 +36,7 @@ export interface Language {
   language: string;
   level: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 }
+
 export interface PersonalInfo {
   photo: string;
   fullName: string;
@@ -37,10 +47,12 @@ export interface PersonalInfo {
   linkedin: string;
   summary: string;
 }
+
 export interface CVState {
   data: {
     personalInfo: PersonalInfo;
     experiences: Experience[];
+    projects: Project[];
     skills: Skill[];
     education: Education[];
     languages: Language[];
@@ -51,19 +63,23 @@ export interface CVState {
   updatePersonal: (field: keyof PersonalInfo, value: string) => void;
 
   setTemplate: (id: "classic" | "modern") => void;
+
   addExperience: (experience: Experience) => void;
   removeExperience: (id: string) => void;
-  updateExperience: (
-    id: string,
-    field: keyof Experience,
-    value: string,
-  ) => void;
+  updateExperience: (id: string, field: keyof Experience, value: string) => void;
+
+  addProject: (project: Project) => void;
+  removeProject: (id: string) => void;
+  updateProject: (id: string, field: keyof Project, value: string) => void;
+
   addSkill: (skill: Skill) => void;
   removeSkill: (id: string) => void;
   updateSkill: (id: string, field: string, value: string) => void;
+
   addEducation: (education: Education) => void;
   removeEducation: (id: string) => void;
   updateEducation: (id: string, field: keyof Education, value: string) => void;
+
   addLanguage: (language: Language) => void;
   removeLanguage: (id: string) => void;
   updateLanguage: (id: string, field: keyof Language, value: string) => void;
@@ -82,6 +98,7 @@ export const useCVStore = create<CVState>((set) => ({
       summary: "",
     },
     experiences: [],
+    projects: [],
     skills: [],
     education: [],
     languages: [],
@@ -123,6 +140,32 @@ export const useCVStore = create<CVState>((set) => ({
         ...state.data,
         experiences: state.data.experiences.map((exp) =>
           exp.id === id ? { ...exp, [field]: value } : exp,
+        ),
+      },
+    })),
+
+  addProject: (project) =>
+    set((state) => ({
+      data: {
+        ...state.data,
+        projects: [...state.data.projects, project],
+      },
+    })),
+
+  removeProject: (id) =>
+    set((state) => ({
+      data: {
+        ...state.data,
+        projects: state.data.projects.filter((proj) => proj.id !== id),
+      },
+    })),
+
+  updateProject: (id, field, value) =>
+    set((state) => ({
+      data: {
+        ...state.data,
+        projects: state.data.projects.map((proj) =>
+          proj.id === id ? { ...proj, [field]: value } : proj,
         ),
       },
     })),

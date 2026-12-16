@@ -7,6 +7,7 @@ import SummarySection from "./SummarySection";
 import ExperienceSection from "./ExperienceSection";
 import SkillsSection from "./SkillsSection";
 import EducationSection from "./EducationSection";
+import ProjectsSection from "./ProjectsSection";
 import LanguagesSection from "./LanguagesSection";
 
 interface SidebarProps {
@@ -22,6 +23,9 @@ export default function Sidebar({ cvRef }: SidebarProps) {
     addExperience,
     removeExperience,
     updateExperience,
+    addProject,
+    removeProject,
+    updateProject,
     addSkill,
     removeSkill,
     updateSkill,
@@ -51,6 +55,12 @@ export default function Sidebar({ cvRef }: SidebarProps) {
         addExperience={addExperience}
         removeExperience={removeExperience}
         updateExperience={updateExperience}
+      />
+      <ProjectsSection
+        projects={data.projects}
+        addProject={addProject}
+        removeProject={removeProject}
+        updateProject={updateProject}
       />
       <SkillsSection
         skills={data.skills}
