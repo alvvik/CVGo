@@ -8,6 +8,16 @@ interface PersonalInfoFormProps {
   updatePersonal: (field: keyof PersonalInfo, value: string) => void;
 }
 
+const isValidPhone = (value: string) => /^\d{3}-\d{3}-\d{3}$/.test(value);
+
+const formatPhoneDraft = (raw: string) => {
+  const digits = raw.replace(/\D/g, "").slice(0, 9);
+
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+};
+
 export default function PersonalInfoForm({
   personalInfo,
   updatePersonal,
@@ -60,18 +70,29 @@ export default function PersonalInfoForm({
             updatePersonal("email", e.target.value)
           }
         />
+
         <InputCustom
           label="Telefon"
           name="phone"
           type="tel"
-          placeholder="+48 123 456 789"
-          value={personalInfo.phone}
-          onChange={(e: ChangeEvent<HTMLInputElement>) =>
-            updatePersonal("phone", e.target.value)
-          }
-          pattern="^(\+\d{1,3}\s?)?(\d{3}\s?){3}$"
-          title="Wprowadź poprawny numer telefonu, np. +48 123 456 789 lub 123456789"
+          placeholder="111-222-333"
+          pattern="[0-9]{3}-[0-9]{3}-[0-9]{3}"
+          defaultValue={personalInfo.phone}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => {
+            const formatted = formatPhoneDraft(e.target.value);
+            e.target.value = formatted;
+            if (isValidPhone(formatted)) {
+              updatePersonal("phone", formatted);
+              return;
+            }
+            const digits = formatted.replace(/\D/g, "");
+            if (digits.length === 0) {
+              updatePersonal("phone", "");
+            }
+          }}
+          title="Wprowadź poprawny numer telefonu w formacie 111-222-333"
         />
+
         <InputCustom
           label="Adres"
           name="address"
