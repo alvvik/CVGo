@@ -53,7 +53,7 @@ export default function ProjectsSection({
                 label="Nazwa projektu"
                 name={`project-name-${proj.id}`}
                 type="text"
-                placeholder="np. CVGo, Strona firmowa"
+                placeholder="np. Kampania marketingowa, Strona firmowa"
                 value={proj.name}
                 onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateProject(proj.id, "name", e.target.value)
@@ -97,7 +97,7 @@ export default function ProjectsSection({
                 label="Link projektu (opcjonalny)"
                 name={`project-link-${proj.id}`}
                 type="url"
-                placeholder="https://github.com/..."
+                placeholder="https://..."
                 value={proj.link || ""}
                 onChange={(e: ChangeEvent<HTMLInputElement>) =>
                   updateProject(proj.id, "link", e.target.value)
