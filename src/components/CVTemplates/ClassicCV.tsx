@@ -13,11 +13,43 @@ type Props = { data: CVState["data"] };
 export default function ClassicCV({ data }: Props) {
   const p = data.personalInfo;
 
-  const hasExperiences = data.experiences?.length > 0;
-  const hasProjects = data.projects?.length > 0;
-  const hasEducation = data.education?.length > 0;
-  const hasSkills = data.skills?.length > 0;
-  const hasLanguages = data.languages?.length > 0;
+  const isNonEmpty = (value?: string) => Boolean(value && value.trim().length > 0);
+
+  const experiences = (data.experiences ?? []).filter(
+    (exp: Experience) =>
+      isNonEmpty(exp.position) ||
+      isNonEmpty(exp.company) ||
+      isNonEmpty(exp.startDate) ||
+      isNonEmpty(exp.endDate),
+  );
+  const projects = (data.projects ?? []).filter(
+    (proj: Project) =>
+      isNonEmpty(proj.name) ||
+      isNonEmpty(proj.description) ||
+      isNonEmpty(proj.link) ||
+      isNonEmpty(proj.startDate) ||
+      isNonEmpty(proj.endDate),
+  );
+  const education = (data.education ?? []).filter(
+    (edu: Education) =>
+      isNonEmpty(edu.school) ||
+      isNonEmpty(edu.degree) ||
+      isNonEmpty(edu.startDate) ||
+      isNonEmpty(edu.endDate),
+  );
+  const skills = (data.skills ?? []).filter(
+    (skill: Skill) => isNonEmpty(skill.name),
+  );
+  const languages = (data.languages ?? []).filter(
+    (lang: Language) => isNonEmpty(lang.language),
+  );
+
+  const hasSummary = isNonEmpty(p.summary);
+  const hasExperiences = experiences.length > 0;
+  const hasProjects = projects.length > 0;
+  const hasEducation = education.length > 0;
+  const hasSkills = skills.length > 0;
+  const hasLanguages = languages.length > 0;
 
   return (
     <div className="w-full h-full flex flex-col bg-white text-slate-900">
@@ -90,7 +122,7 @@ export default function ClassicCV({ data }: Props) {
         </div>
       </header>
 
-      <section className="mb-6">
+      <section className={`mb-6 ${hasSummary ? "" : "print:hidden"}`}>
         <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
           Podsumowanie zawodowe
         </h2>
@@ -105,13 +137,13 @@ export default function ClassicCV({ data }: Props) {
         )}
       </section>
 
-      <section className="mb-6">
+      <section className={`mb-6 ${hasExperiences ? "" : "print:hidden"}`}>
         <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
           Doświadczenie zawodowe
         </h2>
         {hasExperiences ? (
           <div className="space-y-4">
-            {data.experiences.map((exp: Experience) => (
+            {experiences.map((exp: Experience) => (
               <article
                 key={exp.id}
                 className="text-xs sm:text-sm pl-3 border-l-2 border-primary/25"
@@ -147,13 +179,13 @@ export default function ClassicCV({ data }: Props) {
         )}
       </section>
 
-      <section className="mb-6">
+      <section className={`mb-6 ${hasProjects ? "" : "print:hidden"}`}>
         <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
           Projekty
         </h2>
         {hasProjects ? (
           <div className="space-y-4">
-            {data.projects.map((proj: Project) => (
+            {projects.map((proj: Project) => (
               <article
                 key={proj.id}
                 className="text-xs sm:text-sm pl-3 border-l-2 border-primary/25"
@@ -174,9 +206,7 @@ export default function ClassicCV({ data }: Props) {
                 </div>
 
                 {proj.description ? (
-                  <p className="text-slate-700 mt-1 leading-relaxed">
-                    {proj.description}
-                  </p>
+                  <p className="text-slate-700 mt-1 leading-relaxed">{proj.description}</p>
                 ) : (
                   <p className="text-slate-700 mt-1 leading-relaxed">
                     <span className="print:hidden">Opis projektu</span>
@@ -203,13 +233,13 @@ export default function ClassicCV({ data }: Props) {
         )}
       </section>
 
-      <section className="mb-6">
+      <section className={`mb-6 ${hasEducation ? "" : "print:hidden"}`}>
         <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
           Wykształcenie
         </h2>
         {hasEducation ? (
           <div className="space-y-3">
-            {data.education.map((edu: Education) => (
+            {education.map((edu: Education) => (
               <article
                 key={edu.id}
                 className="text-xs sm:text-sm pl-3 border-l-2 border-primary/15"
@@ -245,22 +275,18 @@ export default function ClassicCV({ data }: Props) {
         )}
       </section>
 
-      <section className="mb-6">
+      <section className={`mb-6 ${hasSkills ? "" : "print:hidden"}`}>
         <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
           Umiejętności
         </h2>
         {hasSkills ? (
           <ul className="text-xs sm:text-sm text-slate-700 space-y-2">
-            {data.skills.map((skill: Skill) => (
+            {skills.map((skill: Skill) => (
               <li key={skill.id} className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 bg-primary/70 rounded-full shrink-0" />
                 <div className="flex-1">
                   <div className="font-semibold text-slate-800">
-                    {skill.name ? (
-                      skill.name
-                    ) : (
-                      <span className="print:hidden">Umiejętność</span>
-                    )}
+                    {skill.name ? skill.name : <span className="print:hidden">Umiejętność</span>}
                   </div>
                   <div className="text-slate-600">
                     {skill.level ? skill.level : <span className="print:hidden" />}
@@ -276,13 +302,13 @@ export default function ClassicCV({ data }: Props) {
         )}
       </section>
 
-      <section className="mb-6">
+      <section className={`mb-6 ${hasLanguages ? "" : "print:hidden"}`}>
         <h2 className="text-base sm:text-lg font-bold font-serif text-slate-900 border-b border-primary/20 pb-1 mb-3">
           Języki obce
         </h2>
         {hasLanguages ? (
           <ul className="text-xs sm:text-sm text-slate-700 space-y-2">
-            {data.languages.map((lang: Language) => (
+            {languages.map((lang: Language) => (
               <li key={lang.id} className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 bg-primary/70 rounded-full shrink-0" />
                 <div className="flex-1">

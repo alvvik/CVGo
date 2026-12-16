@@ -13,11 +13,50 @@ type Props = { data: CVState["data"] };
 export default function ModernCV({ data }: Props) {
   const p = data.personalInfo;
 
-  const hasLanguages = data.languages?.length > 0;
-  const hasSkills = data.skills?.length > 0;
-  const hasExperiences = data.experiences?.length > 0;
-  const hasProjects = data.projects?.length > 0;
-  const hasEducation = data.education?.length > 0;
+  const isNonEmpty = (value?: string) => Boolean(value && value.trim().length > 0);
+
+  const contactHasAny =
+    isNonEmpty(p.email) ||
+    isNonEmpty(p.phone) ||
+    isNonEmpty(p.address) ||
+    isNonEmpty(p.linkedin);
+
+  const hasSummary = isNonEmpty(p.summary);
+
+  const experiences = (data.experiences ?? []).filter(
+    (exp: Experience) =>
+      isNonEmpty(exp.position) ||
+      isNonEmpty(exp.company) ||
+      isNonEmpty(exp.startDate) ||
+      isNonEmpty(exp.endDate),
+  );
+  const projects = (data.projects ?? []).filter(
+    (proj: Project) =>
+      isNonEmpty(proj.name) ||
+      isNonEmpty(proj.description) ||
+      isNonEmpty(proj.link) ||
+      isNonEmpty(proj.startDate) ||
+      isNonEmpty(proj.endDate),
+  );
+  const education = (data.education ?? []).filter(
+    (edu: Education) =>
+      isNonEmpty(edu.school) ||
+      isNonEmpty(edu.degree) ||
+      isNonEmpty(edu.startDate) ||
+      isNonEmpty(edu.endDate),
+  );
+  const skills = (data.skills ?? []).filter(
+    (skill: Skill) => isNonEmpty(skill.name),
+  );
+  const languages = (data.languages ?? []).filter(
+    (lang: Language) => isNonEmpty(lang.language),
+  );
+
+  const hasLanguages = languages.length > 0;
+  const hasSkills = skills.length > 0;
+  const hasExperiences = experiences.length > 0;
+  const hasProjects = projects.length > 0;
+  const hasEducation = education.length > 0;
 
   return (
     <div className="w-full h-full bg-white text-slate-800">
@@ -39,7 +78,7 @@ export default function ModernCV({ data }: Props) {
             </div>
           )}
 
-          <section className="mb-6">
+          <section className={`mb-6 ${contactHasAny ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-200 mb-3">
               Kontakt
             </h2>
@@ -77,13 +116,13 @@ export default function ModernCV({ data }: Props) {
             </div>
           </section>
 
-          <section className="mb-6">
+          <section className={`mb-6 ${hasLanguages ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-200 mb-3">
               Języki
             </h2>
             {hasLanguages ? (
               <ul className="space-y-2 text-xs sm:text-sm">
-                {data.languages.map((lang: Language) => (
+                {languages.map((lang: Language) => (
                   <li key={lang.id} className="flex justify-between gap-3">
                     <span className="font-medium">
                       {lang.language ? (
@@ -124,7 +163,7 @@ export default function ModernCV({ data }: Props) {
             </p>
           </header>
 
-          <section className="mb-6">
+          <section className={`mb-6 ${hasSummary ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 mb-3">
               Podsumowanie
             </h2>
@@ -139,13 +178,13 @@ export default function ModernCV({ data }: Props) {
             )}
           </section>
 
-          <section className="mb-6">
+          <section className={`mb-6 ${hasSkills ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-200 mb-3">
               Umiejętności
             </h2>
             {hasSkills ? (
               <div className="space-y-3">
-                {data.skills.map((skill: Skill) => (
+                {skills.map((skill: Skill) => (
                   <article
                     key={skill.id}
                     className="text-xs sm:text-sm border border-indigo-200/60 bg-indigo-50/40 rounded-xl px-3 py-2"
@@ -172,13 +211,13 @@ export default function ModernCV({ data }: Props) {
             )}
           </section>
 
-          <section className="mb-6">
+          <section className={`mb-6 ${hasExperiences ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 mb-3">
               Doświadczenie zawodowe
             </h2>
             {hasExperiences ? (
               <div className="space-y-4">
-                {data.experiences.map((exp: Experience) => (
+                {experiences.map((exp: Experience) => (
                   <article
                     key={exp.id}
                     className="text-xs sm:text-sm border-l-4 border-indigo-500 pl-4 bg-indigo-50/35 rounded-r-xl py-1"
@@ -214,13 +253,13 @@ export default function ModernCV({ data }: Props) {
             )}
           </section>
 
-          <section className="mb-6">
+          <section className={`mb-6 ${hasProjects ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 mb-3">
               Projekty
             </h2>
             {hasProjects ? (
               <div className="space-y-3">
-                {data.projects.map((proj: Project) => (
+                {projects.map((proj: Project) => (
                   <article
                     key={proj.id}
                     className="text-xs sm:text-sm border border-indigo-200/60 bg-indigo-50/35 rounded-xl px-3 py-2"
@@ -268,13 +307,13 @@ export default function ModernCV({ data }: Props) {
             )}
           </section>
 
-          <section className="mb-6">
+          <section className={`mb-6 ${hasEducation ? "" : "print:hidden"}`}>
             <h2 className="text-base sm:text-lg font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 mb-3">
               Wykształcenie
             </h2>
             {hasEducation ? (
               <div className="space-y-3">
-                {data.education.map((edu: Education) => (
+                {education.map((edu: Education) => (
                   <article
                     key={edu.id}
                     className="text-xs sm:text-sm border-l-4 border-indigo-300 pl-4 bg-indigo-50/35 rounded-r-xl py-1"
